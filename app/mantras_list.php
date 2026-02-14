@@ -71,7 +71,7 @@ if (!empty($_REQUEST['del_t'])) {
                                         $i++; ?></td>
                                     <td>
                                         <?php if ($res3->photos != '') { ?>
-                                            <a href="./uploads/gods/<?php echo $res3->photos; ?>" target="_blank"><img src="./uploads/gods/<?php echo $res3->photos; ?>" class=" header-profile-user" width="60" alt="" data-demo-src="./uploads/gods/<?php echo $res3->photos; ?>"></a>
+                                            <a href="./uploads/gods/<?php echo $res3->photos; ?>" ><img src="./uploads/gods/<?php echo $res3->photos; ?>" class=" header-profile-user" width="60" alt="" data-demo-src="./uploads/gods/<?php echo $res3->photos; ?>"></a>
                                         <?php } ?>
                                     </td>
 

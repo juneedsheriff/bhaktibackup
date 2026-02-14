@@ -187,15 +187,15 @@ error_reporting(0);
                             $fff = mysqli_fetch_array($sss);
                         ?>
                             <div class="listing">
-                                <a href="abroad-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
-                                    <a href="abroad-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                <a href="abroad-details.php?id=<?php echo $Row['index_id']; ?>" >
+                                    <a href="abroad-details.php?id=<?php echo $Row['index_id']; ?>" >
                                         <img src="app/uploads/abroad/<?php echo $photos; ?>" alt="">
                                     </a>
                                     <div class="listing-details">
-                                        <a href="abroad-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                        <a href="abroad-details.php?id=<?php echo $Row['index_id']; ?>" >
                                         <div class="listing-title"><?php echo $Row['title']; echo $cff['city_name']!=''?', ':'' ; echo $cff['city_name']; echo  $fff['state_name']!=''?', ':'' ; echo $fff['state_name']; ?></div>
                                        </a>
-                                        <div class="listing-rating text-dark"><a href="abroad-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">Read more</a></div>
+                                        <div class="listing-rating text-dark"><a href="abroad-details.php?id=<?php echo $Row['index_id']; ?>" >Read more</a></div>
                                     </div>
                             </div>
                             <!-- Repeat for additional listings -->

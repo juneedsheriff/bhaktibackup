@@ -353,15 +353,15 @@ if (mysqli_num_rows($SQL_STATEMENT) > 0) {
                         ?>
                                 <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                                     <div class="card shadow-sm h-100">
-                                        <a href="mantras-details.php?id=<?php echo $index_id; ?>" target="_blank">
+                                        <a href="mantras-details.php?id=<?php echo $index_id; ?>" >
                                             <img src="app/uploads/gods/<?php echo $photos; ?>" class="card-img-top img-fluid" alt="<?php echo $title; ?>" style="height: 300px; object-fit: cover;">
                                         </a>
                                         <div class="card-body">
-                                            <a href="mantras-details.php?id=<?php echo $index_id; ?>" target="_blank" class="text-decoration-none">
+                                            <a href="mantras-details.php?id=<?php echo $index_id; ?>"  class="text-decoration-none">
                                                 <h5 class="card-title text-dark fw-bold" style="font-size: 18px;"><?php echo $title; ?></h5>
                                             </a>
                                             <p class="card-text text-dark mb-0">
-                                                <a href="mantras-details.php?id=<?php echo $index_id; ?>" target="_blank" class="btn  p-0">Read more</a>
+                                                <a href="mantras-details.php?id=<?php echo $index_id; ?>"  class="btn  p-0">Read more</a>
                                             </p>
                                         </div>
                                     </div>

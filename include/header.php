@@ -393,7 +393,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
 
                 <!-- start button -->
 
-                <a href="https://www.youtube.com/channel/UCoYc4EJSNFkLaIjXM2bCJjQ" target="_blank" class="play-pause-button-color" style=" margin-top: 10px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-custom-class="custom-tooltip" data-bs-title="Our channel"><i class=" fa fa-youtube" style="width:28px;height:28px;margin-top:9px;margin-left: 8px;"></i></a>
+                <a href="https://www.youtube.com/channel/UCoYc4EJSNFkLaIjXM2bCJjQ"  class="play-pause-button-color" style=" margin-top: 10px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-custom-class="custom-tooltip" data-bs-title="Our channel"><i class=" fa fa-youtube" style="width:28px;height:28px;margin-top:9px;margin-left: 8px;"></i></a>
 
                 <div class="audio-control">
 

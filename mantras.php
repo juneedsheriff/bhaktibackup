@@ -201,16 +201,16 @@ if (mysqli_num_rows($SQL_STATEMENT) > 0) {
                         while ($Row = mysqli_fetch_assoc($SQL_STATEMENT)) {
                             $photos = $Row['photos']; ?>
                             <div class="listing">
-                                <a href="#0" target="_blank">
-                                    <a href="mantras-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                <a href="#0" >
+                                    <a href="mantras-details.php?id=<?php echo $Row['index_id']; ?>" >
                                         <img src="app/uploads/gods/<?php echo $photos; ?>" alt="" class="img-fluid">
                                     </a>
                                     <div class="listing-details">
-                                        <a href="mantras-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                        <a href="mantras-details.php?id=<?php echo $Row['index_id']; ?>" >
                                             <div class="listing-title"><?php echo $Row['title']; ?></div>
                                         </a>
 
-                                        <div class="listing-rating text-dark"><a href="mantras-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">Read more</a></div>
+                                        <div class="listing-rating text-dark"><a href="mantras-details.php?id=<?php echo $Row['index_id']; ?>" >Read more</a></div>
                                     </div>
                             </div>
                             <!-- Repeat for additional listings -->

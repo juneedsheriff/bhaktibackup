@@ -210,7 +210,7 @@ if ($_REQUEST['id'] > 0) {
                                             <?php if (!empty($_REQUEST['id']) && isset($Row) && !empty($Row->photos)): ?>
                                             <div class="mb-2">
                                                 <span class="d-block small text-muted mb-1">Current image:</span>
-                                                <a href="./uploads/iconic/<?php echo htmlspecialchars($Row->photos); ?>" target="_blank" class="d-inline-block">
+                                                <a href="./uploads/iconic/<?php echo htmlspecialchars($Row->photos); ?>"  class="d-inline-block">
                                                     <img src="./uploads/iconic/<?php echo htmlspecialchars($Row->photos); ?>" alt="Featured" class="img-thumbnail" style="max-width:120px;max-height:120px;object-fit:contain;">
                                                 </a>
                                                 <p class="small text-muted mb-0 mt-1">Choose a new file below to replace.</p>
@@ -230,7 +230,7 @@ if ($_REQUEST['id'] > 0) {
                                             <?php if (!empty($_REQUEST['id']) && isset($Row) && !empty($Row->banner)): ?>
                                             <div class="mb-2">
                                                 <span class="d-block small text-muted mb-1">Current image:</span>
-                                                <a href="./uploads/iconic/banner/<?php echo htmlspecialchars($Row->banner); ?>" target="_blank" class="d-inline-block">
+                                                <a href="./uploads/iconic/banner/<?php echo htmlspecialchars($Row->banner); ?>"  class="d-inline-block">
                                                     <img src="./uploads/iconic/banner/<?php echo htmlspecialchars($Row->banner); ?>" alt="Banner" class="img-thumbnail" style="max-width:120px;max-height:120px;object-fit:contain;">
                                                 </a>
                                                 <p class="small text-muted mb-0 mt-1">Choose a new file below to replace.</p>

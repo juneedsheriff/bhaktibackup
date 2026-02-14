@@ -16,7 +16,7 @@ $SQL_STATEMENT = mysqli_query($DatabaseCo->dbLink, $select);
                         ?>
                         
                         <div class="item" >
-                            <a href="<?php echo htmlspecialchars($url); ?>" data-id="<?php echo $id; ?>" target="_blank" class="ad-click">
+                            <a href="<?php echo htmlspecialchars($url); ?>" data-id="<?php echo $id; ?>"  class="ad-click">
                                 <img src="app/<?php echo htmlspecialchars($image); ?>" alt="<?php echo htmlspecialchars($title); ?>">
                             </a>
                         </div>
@@ -172,28 +172,28 @@ $SQL_STATEMENT = mysqli_query($DatabaseCo->dbLink, $select);
 
                 <div class="border-end col-lg-3 col-md-4 col-6">
 
-                    <h5 class="fw-bold mb-4"> <a target="_blank" href="iconic-category-details.php?id=13">Ashta Vinayaka Temples</a></h5>
+                    <h5 class="fw-bold mb-4"> <a  href="iconic-category-details.php?id=13">Ashta Vinayaka Temples</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=14"> Ashta Veeratta Temples</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=14"> Ashta Veeratta Temples</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=26">Abodes Of Murugan</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=26">Abodes Of Murugan</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=25">Athara Sthalams</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=25">Athara Sthalams</a></h5>
 
                    
 
-                    <h5 class="fw-bold mb-4"> <a target="_blank" href="iconic-category-details.php?id=54">Aditya Temples</a></h5>
+                    <h5 class="fw-bold mb-4"> <a  href="iconic-category-details.php?id=54">Aditya Temples</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=35">Char Dham</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=35">Char Dham</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=36">Divya Desams</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=36">Divya Desams</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=57">Durga Aalayams</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=57">Durga Aalayams</a></h5>
 
                     <!-- <h5 class="fw-bold mb-4">Durga Aalayams by Sage Parasurma</h5> -->
 
  
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=1"> Jyorthirlinga Temples</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=1"> Jyorthirlinga Temples</a></h5>
 
  
 
@@ -201,28 +201,28 @@ $SQL_STATEMENT = mysqli_query($DatabaseCo->dbLink, $select);
 
                 <div class="border-end col-lg-3 col-md-4 col-6">
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=50">Muktishetras</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=50">Muktishetras</a></h5>
 
                     
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=38">Nava Tirupati Temples</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=38">Nava Tirupati Temples</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=19">Nava Puliyur Temples</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=19">Nava Puliyur Temples</a></h5>
 
  
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=17">Navagraha Parihara Temples</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=17">Navagraha Parihara Temples</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=4">Narasimha Skhetras</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=4">Narasimha Skhetras</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=15">Naga Devatas Temples</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=15">Naga Devatas Temples</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=41"></a>Nava Dwaraka Temples</h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=41"></a>Nava Dwaraka Temples</h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=3">Pancha Rama Kshetras</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=3">Pancha Rama Kshetras</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=33"></a>Pancha Kedar Temples</h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=33"></a>Pancha Kedar Temples</h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=32">Pancha Sabhai Thalangal</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=32">Pancha Sabhai Thalangal</a></h5>
 
                 </div>
 
@@ -230,29 +230,29 @@ $SQL_STATEMENT = mysqli_query($DatabaseCo->dbLink, $select);
 
                 <div class="border-end col-lg-3 col-md-4 col-6">
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=31">Pancha Pandava Skhetras</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=31">Pancha Pandava Skhetras</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=2">Pancha Bootha Sthalams</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=2">Pancha Bootha Sthalams</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=29">Pancha Ranga Kshetras</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=29">Pancha Ranga Kshetras</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=30">Pancha Kannan Temples</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=30">Pancha Kannan Temples</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=28">Paadal Petra Sthalams</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=28">Paadal Petra Sthalams</a></h5>
 
  
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="https://saikalpa.com/"></a>Shiridi Sai Temples</h5>
+                    <h5 class="fw-bold mb-4"><a  href="https://saikalpa.com/"></a>Shiridi Sai Temples</h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=49">Swayambhu Temples</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=49">Swayambhu Temples</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=43">Shaktipeetams</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=43">Shaktipeetams</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=42">Saptha Vidangam</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=42">Saptha Vidangam</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=44">Saptha Mangai Stalangal</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=44">Saptha Mangai Stalangal</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=45">Saptha Stana Temples</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=45">Saptha Stana Temples</a></h5>
 
                 </div>
 
@@ -260,11 +260,11 @@ $SQL_STATEMENT = mysqli_query($DatabaseCo->dbLink, $select);
 
                 <div class="border-end col-lg-3 col-md-4 col-6">
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=46">Sapthavigraha Moorthis</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=46">Sapthavigraha Moorthis</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=47">Sastha Aalayams</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=47">Sastha Aalayams</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=48">Shivalayams</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=48">Shivalayams</a></h5>
 
            
 
@@ -278,11 +278,11 @@ $SQL_STATEMENT = mysqli_query($DatabaseCo->dbLink, $select);
 
                   
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=51">Village Dieties</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=51">Village Dieties</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="iconic-category-details.php?id=52">Vishnumaya Temples</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="iconic-category-details.php?id=52">Vishnumaya Temples</a></h5>
 
-                    <h5 class="fw-bold mb-4"><a target="_blank" href="#">Abhimana Kshetras</a></h5>
+                    <h5 class="fw-bold mb-4"><a  href="#">Abhimana Kshetras</a></h5>
 
                 </div>
 
@@ -304,7 +304,7 @@ $SQL_STATEMENT = mysqli_query($DatabaseCo->dbLink, $select);
 
                         <li>
 
-                            <a target="_blank" href="#" class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white fb">
+                            <a  href="#" class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white fb">
 
                                 <i class="fab fa-facebook-f"></i>
 
@@ -314,7 +314,7 @@ $SQL_STATEMENT = mysqli_query($DatabaseCo->dbLink, $select);
 
                         <li>
 
-                            <a target="_blank" href="#" class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white inst">
+                            <a  href="#" class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white inst">
 
                                 <i class="fab fa-instagram"></i>
 
@@ -324,7 +324,7 @@ $SQL_STATEMENT = mysqli_query($DatabaseCo->dbLink, $select);
 
                         <li>
 
-                            <a target="_blank" href="#" class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white whatsapp">
+                            <a  href="#" class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white whatsapp">
 
                                 <i class="fa-brands fa-whatsapp"></i>
 

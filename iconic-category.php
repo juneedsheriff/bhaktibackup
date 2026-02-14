@@ -515,7 +515,8 @@ $SQL_STATEMENT = mysqli_query($DatabaseCo->dbLink, $select_query);
 
                         while ($Row = mysqli_fetch_assoc($SQL_STATEMENT)) {
 
-                            $photos = $Row['banner'];
+                            // Use Featured Image (photos); fallback to banner for backward compatibility
+                            $photos = !empty($Row['photos']) ? $Row['photos'] : $Row['banner'];
 
                             $ccc = $DatabaseCo->dbLink->query("SELECT city_name FROM `city` WHERE city_id='" . $Row['city'] . "'");
 
@@ -527,7 +528,7 @@ $SQL_STATEMENT = mysqli_query($DatabaseCo->dbLink, $select_query);
 
                             <div class="listing" >
 
-                                <a href="iconic-category-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                <a href="iconic-category-details.php?id=<?php echo $Row['index_id']; ?>" >
 
                                     <img src="app/uploads/iconic/<?php echo $photos; ?>" onerror="this.onerror=null; this.src='assets/images/default-image.png';" 
      alt="">
@@ -536,7 +537,7 @@ $SQL_STATEMENT = mysqli_query($DatabaseCo->dbLink, $select_query);
 
                                 <div class="listing-details">
 
-                                    <a href="iconic-category-details.php?id=<?php echo $Row['index_id']; ?>" style="" target="_blank">
+                                    <a href="iconic-category-details.php?id=<?php echo $Row['index_id']; ?>" style="" >
 
                                         <div class="listing-title"><?php echo $Row['title'];
 
@@ -550,7 +551,7 @@ $SQL_STATEMENT = mysqli_query($DatabaseCo->dbLink, $select_query);
 
                                     </a>
 
-                                    <div class="listing-rating text-dark"><a href="iconic-category-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">Read more</a></div>
+                                    <div class="listing-rating text-dark"><a href="iconic-category-details.php?id=<?php echo $Row['index_id']; ?>" >Read more</a></div>
 
                                 </div>
 

@@ -79,7 +79,7 @@ if (!empty($_REQUEST['del_t'])) {
                                         $i++; ?></td>
                                     <td>
                                         <?php if ($Row->photos != '') { ?>
-                                            <a href="./uploads/abroad/<?php echo $Row->photos; ?>" target="_blank"><img src="./uploads/abroad/<?php echo $Row->photos; ?>" class=" header-profile-user" width="60" alt="" data-demo-src="./uploads/abroad/<?php echo $Row->photos; ?>"></a>
+                                            <a href="./uploads/abroad/<?php echo $Row->photos; ?>" ><img src="./uploads/abroad/<?php echo $Row->photos; ?>" class=" header-profile-user" width="60" alt="" data-demo-src="./uploads/abroad/<?php echo $Row->photos; ?>"></a>
                                         <?php } ?>
                                     </td>
 

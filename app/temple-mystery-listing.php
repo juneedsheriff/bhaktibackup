@@ -69,7 +69,7 @@ if ($num_rows != 0) {
             <td><?php echo $i++; ?></td>
             <td>
                 <?php if (!empty($Row->photos)) { ?>
-                    <a href="./uploads/Temple/<?php echo $Row->photos; ?>" target="_blank">
+                    <a href="./uploads/Temple/<?php echo $Row->photos; ?>" >
                         <img src="./uploads/temple/<?php echo $Row->photos; ?>" class="header-profile-user" width="60" alt="">
                     </a>
                 <?php } ?>
@@ -105,7 +105,7 @@ if ($num_rows != 0) {
             <td><?php echo $i++; ?></td>
             <td>
                 <?php if (!empty($Row->photos)) { ?>
-                    <a href="./uploads/mystery/<?php echo $Row->photos; ?>" target="_blank">
+                    <a href="./uploads/mystery/<?php echo $Row->photos; ?>" >
                         <img src="./uploads/iconic/<?php echo $Row->photos; ?>" class="header-profile-user" width="60" alt="">
                     </a>
                 <?php } ?>
@@ -140,7 +140,7 @@ if ($num_rows != 0) {
             <td><?php echo $i++; ?></td>
             <td>
                 <?php if (!empty($Row->photos)) { ?>
-                    <a href="./uploads/mystery/<?php echo $Row->photos; ?>" target="_blank">
+                    <a href="./uploads/mystery/<?php echo $Row->photos; ?>" >
                         <img src="./uploads/abroad/<?php echo $Row->photos; ?>" class="header-profile-user" width="60" alt="">
                     </a>
                 <?php } ?>

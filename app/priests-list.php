@@ -111,7 +111,7 @@ include_once './includes/header.php';
 
                     <td>
                         <?php if (!empty($Row->photo)) { ?>
-                            <a href="<?= $Row->photo; ?>" target="_blank">
+                            <a href="<?= $Row->photo; ?>" >
                                 <img src="<?= $Row->photo; ?>" class="header-profile-user" width="60" alt="Photo">
                             </a>
                         <?php } else { echo 'No Image'; } ?>

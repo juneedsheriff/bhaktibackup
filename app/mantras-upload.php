@@ -51,9 +51,9 @@ if(isset($_REQUEST['upload'])){
 										<h6><strong>Instructions:-</strong></h6>
 										<ul>
 										  <li>Fill all the fields provided</li>
-										  <li>Get the Mantras Category ID from the <a href="mantras_category.php" target="_blank">Mantras Category Master</a></li>
-										  <li>Get the Mantras God ID from the <a href="mantras_subcategory.php" target="_blank">God Subcategory Master</a></li>
-										  <li>Get the Mantras Group ID from <a href="mantras_title.php" target="_blank">Mantras Group Master</a></li>
+										  <li>Get the Mantras Category ID from the <a href="mantras_category.php" >Mantras Category Master</a></li>
+										  <li>Get the Mantras God ID from the <a href="mantras_subcategory.php" >God Subcategory Master</a></li>
+										  <li>Get the Mantras Group ID from <a href="mantras_title.php" >Mantras Group Master</a></li>
 										  <li>Audio name should be added to the appropriate field and maintain unique name to avoid overriding</li>
 										</ul>
 										<div class="d-flex position-relative my-1" align="center">	

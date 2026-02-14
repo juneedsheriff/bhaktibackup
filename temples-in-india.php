@@ -358,9 +358,9 @@ error_reporting(0);
 
                             <div class="listing">
 
-                                <a href="temple-details.php?id=<?php echo $Row['index_id']; ?> " target="_blank">
+                                <a href="temple-details.php?id=<?php echo $Row['index_id']; ?> " >
 
-                                    <a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                    <a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" >
 
                                         <img src="app/uploads/temple/<?php echo $photos; ?>" alt="">
 
@@ -368,7 +368,7 @@ error_reporting(0);
 
                                     <div class="listing-details">
 
-                                        <a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                        <a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" >
 
                                             <div class="listing-title"><?php echo $Row['title'];
 
@@ -386,7 +386,7 @@ error_reporting(0);
 
 
 
-                                        <div class="listing-rating text-dark"><a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">Read more</a></div>
+                                        <div class="listing-rating text-dark"><a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" >Read more</a></div>
 
                                     </div>
 

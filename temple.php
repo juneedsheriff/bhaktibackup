@@ -718,11 +718,11 @@ error_reporting(0);
 
 
 
-                                <a href="temple-details.php?id=<?php echo $Row['index_id']; ?> " target="_blank">
+                                <a href="temple-details.php?id=<?php echo $Row['index_id']; ?> " >
 
 
 
-                                    <a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                    <a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" >
 
 
 
@@ -738,7 +738,7 @@ error_reporting(0);
 
 
 
-                                        <a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                        <a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" >
 
 
 
@@ -774,7 +774,7 @@ error_reporting(0);
 
 
 
-                                        <div class="listing-rating text-dark"><a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">Read more</a></div>
+                                        <div class="listing-rating text-dark"><a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" >Read more</a></div>
 
 
 

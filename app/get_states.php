@@ -8,7 +8,7 @@ if ($country_code) {
     $result = mysqli_query($DatabaseCo->dbLink, $query);
     
     while ($row = mysqli_fetch_object($result)) {
-        echo "<option value='{$row->state_id}'>{$row->state_name}</option>";
+        echo "<option value='" . htmlspecialchars($row->state_code) . "'>" . htmlspecialchars($row->state_name) . "</option>";
     }
 }
 ?>

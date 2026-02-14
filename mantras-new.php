@@ -338,17 +338,17 @@ $all_gods = "
 
                            <div class="listing col-md-4 mb-3">
                                 <div class="list-wrap">
-                                <a href="mantras-details.php?id=<?php echo $id;?>" target="_blank">
+                                <a href="mantras-details.php?id=<?php echo $id;?>" >
                                     <img src="app/uploads/gods/<?php echo $Row_gods['photos'];?>" alt="Dattatreya" class="img-fluid" onerror="this.onerror=null; this.src='assets/images/default-image.png';">
                                 </a>
 
                                 <div class="listing-details">
-                                    <a href="mantras-details.php?id=<?php echo $id;?>" target="_blank">
+                                    <a href="mantras-details.php?id=<?php echo $id;?>" >
                                         <div class="listing-title"><?php echo $title2;?></div>
                                     </a>
 
                                     <div class="listing-rating text-dark">
-                                        <a href="mantras-details.php?id=<?php echo $id;?>" target="_blank">
+                                        <a href="mantras-details.php?id=<?php echo $id;?>" >
                                             Read more
                                         </a>
                                     </div>
@@ -427,7 +427,7 @@ $(document).on("change", ".godCheck", function () {
                 html += `
                     <div class="listing col-md-4 mb-3">
                         <div class="list-wrap">
-                        <a href="mantras-details.php?id=${item.index_id}" target="_blank">
+                        <a href="mantras-details.php?id=${item.index_id}" >
                             <img src="${item.photos || 'assets/images/default-image.png'}" 
                                  alt="${item.title_clean}" 
                                  class="img-fluid"
@@ -435,12 +435,12 @@ $(document).on("change", ".godCheck", function () {
                         </a>
 
                         <div class="listing-details">
-                            <a href="mantras-details.php?id=${item.index_id}" target="_blank">
+                            <a href="mantras-details.php?id=${item.index_id}" >
                                 <div class="listing-title">${item.title_clean}</div>
                             </a>
 
                             <div class="listing-rating text-dark">
-                                <a href="mantras-details.php?id=${item.index_id}" target="_blank">
+                                <a href="mantras-details.php?id=${item.index_id}" >
                                     Read more
                                 </a>
                             </div>

@@ -114,7 +114,7 @@ if (mysqli_num_rows($nextThreeResult) > 0) {
         <div class="col mb-3">
             <div class="card rounded-3 w-100 flex-fill overflow-hidden border-0 dark-overlay card-hover  ">
                 <!-- start card link -->
-                <a href="saints-details.php?id=' . htmlspecialchars($nextRow['index_id']) . '&page_id=' . htmlspecialchars($nextRow['page_id']) . '" class="stretched-link z-2" target="_blank"></a>
+                <a href="saints-details.php?id=' . htmlspecialchars($nextRow['index_id']) . '&page_id=' . htmlspecialchars($nextRow['page_id']) . '" class="stretched-link z-2" ></a>
 
                 <!-- start card image wrap -->
                 <div class="card-img-wrap card-image-hover overflow-hidden">

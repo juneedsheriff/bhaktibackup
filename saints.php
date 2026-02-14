@@ -137,15 +137,15 @@ error_reporting(0);
                             // Your HTML/PHP code here
                     ?>
                             <div class="listing">
-                                <a href="saints-details?id=<?php echo $Row['index_id']; ?>&page_id=<?php echo $Row['page_id']; ?>" target="_blank">
-                                    <a href="saints-details.php?id=<?php echo $Row['index_id']; ?>&page_id=<?php echo $Row['page_id']; ?>" target="_blank">
+                                <a href="saints-details?id=<?php echo $Row['index_id']; ?>&page_id=<?php echo $Row['page_id']; ?>" >
+                                    <a href="saints-details.php?id=<?php echo $Row['index_id']; ?>&page_id=<?php echo $Row['page_id']; ?>" >
                                         <img src="app/uploads/others/<?php echo $photos; ?>" alt="">
                                     </a>
                                     <div class="listing-details">
-                                        <a href="saints-details.php?id=<?php echo $Row['index_id']; ?>&page_id=<?php echo $Row['page_id']; ?>" target="_blank">
+                                        <a href="saints-details.php?id=<?php echo $Row['index_id']; ?>&page_id=<?php echo $Row['page_id']; ?>" >
                                             <div class="listing-title"><?php echo $title; ?></div>
                                         </a>
-                                        <div class="listing-rating text-dark"><a href="saints-details.php?id=<?php echo htmlspecialchars($Row['index_id']); ?>&page_id=<?php echo htmlspecialchars($Row['page_id']); ?>" target="_blank">Read more</a>
+                                        <div class="listing-rating text-dark"><a href="saints-details.php?id=<?php echo htmlspecialchars($Row['index_id']); ?>&page_id=<?php echo htmlspecialchars($Row['page_id']); ?>" >Read more</a>
                                         </div>
                                     </div>
                             </div>

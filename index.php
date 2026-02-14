@@ -44,8 +44,80 @@ if (!$galleryResult) {
 
     <link href="assets/css/home.css" rel="stylesheet">
 
+<style>
+.btn1 {
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+font-size: 16px;
+
+font-weight: bold;
+
+padding: 10px 15px;
+
+border: none;
+
+border-radius: 5px;
+
+color: white;
+
+cursor: pointer;
+
+transition: transform 0.2s ease, background-color 0.2s ease;
+
+}
 
 
+
+.toggle-btn1 {
+
+background-color: #ff8776;
+
+}
+
+
+
+.toggle-btn1:hover {
+
+background-color: #ff6655;
+
+}
+
+
+
+.btn1 i {
+
+margin-right: 5px;
+
+}
+
+
+
+.btn1:active {
+
+transform: scale(0.95);
+
+}
+
+
+
+@media (max-width: 768px) {
+
+.btn1 {
+
+    font-size: 10px;
+
+    padding: 6px;
+
+}
+
+}
+</style>
+   
         <div class="hero-header-waves mx-3 overflow-hidden position-relative rounded-4">
 
             <!-- start background header carousel -->
@@ -377,8 +449,20 @@ if (!$galleryResult) {
 
 
 <!-- start about section -->
+<div class="position-relative overflow-hidden bg-gradient  print-disable text-center p-4" id="scroll">
 
-<div class="py-1">
+<div class="icons">
+
+<button id="toggleIcon" class="btn btn-primary d-inline-block">
+
+        <i class="fa  fa-play"></i> Play
+ 
+    </button>
+
+</div>
+
+</div>
+<div class="py-1" id="pageReadContent">
 
     <div class="container py-2">
 
@@ -2111,6 +2195,101 @@ if (!$galleryResult) {
 
 </script>
 
+ 
+
+<script>
+(function() {
+  var toggleButton = document.getElementById('toggleIcon');
+  if (!toggleButton || !window.speechSynthesis) return;
+
+  var synth = window.speechSynthesis;
+  var utterance = null;
+  var isPlaying = false;
+  var selectedVoice = null;
+
+  // Get text to read: use Sthalam+bannerTitle if present (e.g. temple page), else index page content
+  function getTextToSpeak() {
+    var sthalamEl = document.getElementById('Sthalam');
+    var bannerTitleEl = document.getElementById('bannerTitle');
+    if (sthalamEl && bannerTitleEl) {
+      return (sthalamEl.textContent || '').trim() + ' ' + (bannerTitleEl.textContent || '').trim();
+    }
+    var parts = [];
+    var heroTitle = document.querySelector('.hero-header_title');
+    var heroLead = document.querySelector('.overlay-content .lead');
+    var mainContent = document.getElementById('pageReadContent');
+    if (heroTitle) parts.push((heroTitle.textContent || '').trim());
+    if (heroLead) parts.push((heroLead.textContent || '').trim());
+    if (mainContent) parts.push((mainContent.textContent || '').trim());
+    var text = parts.filter(Boolean).join('. ');
+    return text.replace(/\s+/g, ' ').trim();
+  }
+
+  function setupVoice() {
+    var voices = synth.getVoices();
+    selectedVoice = voices.find(function(v) {
+      return v.lang === 'hi-IN' || v.name.toLowerCase().indexOf('hindi') !== -1 || v.lang === 'en-IN';
+    });
+  }
+  if (synth.getVoices().length) setupVoice();
+  synth.onvoiceschanged = setupVoice;
+
+  function playSpeech() {
+    if (synth.speaking) synth.cancel();
+    var text = getTextToSpeak();
+    if (!text) {
+      if (typeof toastr !== 'undefined') toastr.info('No content to read.');
+      return;
+    }
+    utterance = new SpeechSynthesisUtterance(text);
+    if (selectedVoice) utterance.voice = selectedVoice;
+    utterance.rate = 0.95;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+    utterance.onend = function() {
+      isPlaying = false;
+      toggleButton.innerHTML = '<i class="fa fa-volume-up"></i> Play';
+    };
+    utterance.onerror = function() {
+      isPlaying = false;
+      toggleButton.innerHTML = '<i class="fa fa-volume-up"></i> Play';
+    };
+    synth.speak(utterance);
+    isPlaying = true;
+    toggleButton.innerHTML = '<i class="fa fa-stop"></i> Stop';
+  }
+
+  toggleButton.addEventListener('click', function() {
+    if (isPlaying) {
+      synth.cancel();
+      isPlaying = false;
+      toggleButton.innerHTML = '<i class="fa fa-play"></i> Play';
+    } else {
+      playSpeech();
+    }
+  });
+
+  window.addEventListener('beforeunload', function() {
+    if (synth.speaking) synth.cancel();
+  });
+
+  var voiceSelect = document.getElementById('voiceSelect');
+  if (voiceSelect) {
+    function populateVoiceList() {
+      var voices = synth.getVoices();
+      voiceSelect.innerHTML = '';
+      voices.forEach(function(voice, index) {
+        var option = document.createElement('option');
+        option.textContent = voice.name + ' (' + voice.lang + ')';
+        option.value = index;
+        voiceSelect.appendChild(option);
+      });
+    }
+    if (synth.getVoices().length) populateVoiceList();
+    synth.onvoiceschanged = populateVoiceList;
+  }
+})();
+</script>
 <!-- end gallery section -->
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">

@@ -796,7 +796,7 @@ if (mysqli_num_rows($SQL_STATEMENT) > 0) {
 
             <br>
 
-            <a href="https://www.google.com/maps/place/?q=place_id:${results[0].place_id}" target="_blank" style="color: #007bff; text-decoration: none;">
+            <a href="https://www.google.com/maps/place/?q=place_id:${results[0].place_id}"  style="color: #007bff; text-decoration: none;">
 
                 View on Google Maps
 
@@ -1040,7 +1040,7 @@ userMarker.addListener('click', function() {
 
                                         <a href="https://www.google.com/maps/place/?q=place_id:${place.place_id}" 
 
-                                           target="_blank" 
+                                            
 
                                            style="color: #007bff; text-decoration: none; font-size: 12px; margin-top: 5px;">
 

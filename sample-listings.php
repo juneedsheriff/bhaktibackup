@@ -119,13 +119,13 @@ while ($row = $result->fetch_assoc()) {
 
                                 
                                 <div class="listing">
-                                    <a href="temple-details.php?id=<?php echo $temple['index_id']; ?> " target="_blank">
-                                        <a href="temple-details.php?id=<?php echo $temple['index_id']; ?>" target="_blank">
+                                    <a href="temple-details.php?id=<?php echo $temple['index_id']; ?> " >
+                                        <a href="temple-details.php?id=<?php echo $temple['index_id']; ?>" >
                                             <img src="app/uploads/temple/<?php echo $photos; ?>" alt="">
                                         </a>
                                         <div class="listing-details">
-                                            <p>Distance : <?php echo number_format($temple['distance'], 2) . ' km';?> <a href="<?= $mapLink ?>" target="_blank" class="link">Get Directions</a></p>
-                                            <a href="temple-details.php?id=<?php echo $temple['index_id']; ?>" target="_blank">
+                                            <p>Distance : <?php echo number_format($temple['distance'], 2) . ' km';?> <a href="<?= $mapLink ?>"  class="link">Get Directions</a></p>
+                                            <a href="temple-details.php?id=<?php echo $temple['index_id']; ?>" >
                                                 <div class="listing-title"><?php echo $temple['title'];
                                                                             echo $cff['city_name'] != '' ? ', ' : '';
                                                                             echo $cff['city_name'];
@@ -134,7 +134,7 @@ while ($row = $result->fetch_assoc()) {
                                             </a>
                                             <!-- <a href="#"><i class="fs-501 fa-solid fa-map-location text-primary address"></i></a> -->
 
-                                            <div class="listing-rating text-dark"><a href="temple-details.php?id=<?php echo $temple['index_id']; ?>" target="_blank">Read more</a></div>
+                                            <div class="listing-rating text-dark"><a href="temple-details.php?id=<?php echo $temple['index_id']; ?>" >Read more</a></div>
                                         </div>
                                 </div>
                                 <!-- Repeat for additional listings -->

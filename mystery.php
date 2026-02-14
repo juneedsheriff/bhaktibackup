@@ -165,11 +165,11 @@ error_reporting(0);
                             $sss = $DatabaseCo->dbLink->query("SELECT state_name FROM `state` WHERE state_code='" . $Row['state'] . "' AND country_code='" . $Row['country'] . "'");
                             $fff = mysqli_fetch_array($sss); ?>
                             <div class="listing">
-                                <a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                <a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" >
                                     <img src="app/uploads/temple/<?php echo $photos; ?>" alt="">
                                 </a>
                                 <div class="listing-details">
-                                    <a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                    <a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" >
                                         <div class="listing-title"><?php echo $Row['title'];
                                                                     echo $cff['city_name'] != '' ? ', ' : '';
                                                                     echo $cff['city_name'];
@@ -177,7 +177,7 @@ error_reporting(0);
                                                                     echo $fff['state_name']; ?></div>
                                     </a>
                                     <div class="listing-rating text-dark">
-                                        <a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">Read more</a>
+                                        <a href="temple-details.php?id=<?php echo $Row['index_id']; ?>" >Read more</a>
                                     </div>
                                 </div>
                             </div>
@@ -197,11 +197,11 @@ error_reporting(0);
                             $sss = $DatabaseCo->dbLink->query("SELECT state_name FROM `state` WHERE state_code='" . $Row['state'] . "' AND country_code='" . $Row['country'] . "'");
                             $fff = mysqli_fetch_array($sss); ?>
                             <div class="listing">
-                                <a href="iconic-category-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                <a href="iconic-category-details.php?id=<?php echo $Row['index_id']; ?>" >
                                     <img src="app/uploads/iconic/<?php echo $photos; ?>" alt="">
                                 </a>
                                 <div class="listing-details">
-                                    <a href="iconic-category-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                    <a href="iconic-category-details.php?id=<?php echo $Row['index_id']; ?>" >
                                         <div class="listing-title"><?php echo $Row['title'];
                                                                     echo $cff['city_name'] != '' ? ', ' : '';
                                                                     echo $cff['city_name'];
@@ -209,7 +209,7 @@ error_reporting(0);
                                                                     echo $fff['state_name']; ?></div>
                                     </a>
                                     <div class="listing-rating text-dark">
-                                        <a href="iconic-category-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">Read more</a>
+                                        <a href="iconic-category-details.php?id=<?php echo $Row['index_id']; ?>" >Read more</a>
                                     </div>
                                 </div>
                             </div>
@@ -222,11 +222,11 @@ error_reporting(0);
                         while ($Row = mysqli_fetch_assoc($SQL_STATEMENT)) {
                             $photos = $Row['photos']; ?>
                             <div class="listing">
-                                <a href="abroad-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                <a href="abroad-details.php?id=<?php echo $Row['index_id']; ?>" >
                                     <img src="app/uploads/abroad/<?php echo $photos; ?>" alt="">
                                 </a>
                                 <div class="listing-details">
-                                    <a href="abroad-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">
+                                    <a href="abroad-details.php?id=<?php echo $Row['index_id']; ?>" >
                                         <div class="listing-title"><?php echo $Row['title'];
                                                                     echo $cff['city_name'] != '' ? ', ' : '';
                                                                     echo $cff['city_name'];
@@ -234,7 +234,7 @@ error_reporting(0);
                                                                     echo $fff['state_name']; ?></div>
                                     </a>
                                     <div class="listing-rating text-dark">
-                                        <a href="abroad-details.php?id=<?php echo $Row['index_id']; ?>" target="_blank">Read more</a>
+                                        <a href="abroad-details.php?id=<?php echo $Row['index_id']; ?>" >Read more</a>
                                     </div>
                                 </div>
                             </div>

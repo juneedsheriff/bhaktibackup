@@ -69,7 +69,7 @@ if (!empty($_REQUEST['del_t'])) {
                                     <td><?php echo $Row->index_id;//$i;$i++; ?></td>
                                     <td>
                                         <?php if ($Row->photos != '') { ?>
-                                            <a href="./uploads/gods/<?php echo $Row->photos; ?>" target="_blank"><img src="./uploads/gods/<?php echo $Row->photos; ?>" class=" header-profile-user" width="60" alt="" data-demo-src="./uploads/gods/<?php echo $Row->photos; ?>"></a>
+                                            <a href="./uploads/gods/<?php echo $Row->photos; ?>" ><img src="./uploads/gods/<?php echo $Row->photos; ?>" class=" header-profile-user" width="60" alt="" data-demo-src="./uploads/gods/<?php echo $Row->photos; ?>"></a>
                                         <?php } ?>
                                     </td>
                                     <td><?php echo $Row->title; ?></td>

@@ -72,7 +72,7 @@ function displayResults($result) {
                 $link = 'iconic-category-details.php?id=' . $row['index_id'];
                 break;
         }
-        echo '<a href="' . $link . '" class="list-group-item list-group-item-action border-1" target="_blank">'
+        echo '<a href="' . $link . '" class="list-group-item list-group-item-action border-1" >'
             . htmlspecialchars($row['title']) . '</a>';
     }
 }

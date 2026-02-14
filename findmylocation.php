@@ -176,7 +176,7 @@ function initMap() {
                                         <strong style="color: #d9534f; text-transform: capitalize;">${place.name}</strong><br>
                                         <span style="color: #555;">${place.vicinity}</span><br>
                                         <a href="https://www.google.com/maps/place/?q=place_id:${place.place_id}" 
-                                           target="_blank" 
+                                            
                                            style="color: #007bff; text-decoration: none; display: block; margin-top: 5px;">
                                            View on Google Maps
                                         </a>

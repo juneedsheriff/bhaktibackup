@@ -252,7 +252,7 @@ $id = $xssClean->clean_input($_REQUEST['id']);
 
         ?>
 
-            <a href="iconic.php?id=<?php echo htmlspecialchars($res3->categories_id, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" class="btn btn-primary mt-3 all" align="center">
+            <a href="iconic.php?id=<?php echo htmlspecialchars($res3->categories_id, ENT_QUOTES, 'UTF-8'); ?>"  class="btn btn-primary mt-3 all" align="center">
 
                 View All
 
@@ -312,7 +312,7 @@ $id = $xssClean->clean_input($_REQUEST['id']);
 
                         <!-- start card link -->
 
-                        <a href="iconic.php?id=<?php echo $Row['categories_id']; ?>" target="_blank" class="stretched-link z-2"></a>
+                        <a href="iconic.php?id=<?php echo $Row['categories_id']; ?>"  class="stretched-link z-2"></a>
 
                         <!-- end /. card link -->
 
@@ -326,7 +326,7 @@ $id = $xssClean->clean_input($_REQUEST['id']);
 
                     <h5 class="fs-6 fw-semibold mb-0 text-center" style="min-height:60px;">
 
-                        <a href="iconic.php?id=<?php echo $Row['categories_id']; ?>" target="_blank" >
+                        <a href="iconic.php?id=<?php echo $Row['categories_id']; ?>"  >
 
                             <?php echo $title; echo $cff['city_name'] != '' ? '<br> ' : '';
 
@@ -648,7 +648,7 @@ $id = $xssClean->clean_input($_REQUEST['id']);
 
                                                                             <div>
 
-                                                                                <a href="#0" target="_blank">
+                                                                                <a href="#0" >
 
                                                                                     <div class=" ">
 
@@ -688,7 +688,7 @@ $id = $xssClean->clean_input($_REQUEST['id']);
 
                                                                             <div>
 
-                                                                                <a href="#0" target="_blank">
+                                                                                <a href="#0" >
 
                                                                                     <div class=" ">
 
@@ -728,7 +728,7 @@ $id = $xssClean->clean_input($_REQUEST['id']);
 
                                                                             <div>
 
-                                                                                <a href="#0" target="_blank">
+                                                                                <a href="#0" >
 
                                                                                     <div class=" ">
 
@@ -768,7 +768,7 @@ $id = $xssClean->clean_input($_REQUEST['id']);
 
                                                                             <div>
 
-                                                                                <a href="#0" target="_blank">
+                                                                                <a href="#0" >
 
                                                                                     <div class=" ">
 
@@ -808,7 +808,7 @@ $id = $xssClean->clean_input($_REQUEST['id']);
 
                                                                             <div>
 
-                                                                                <a href="#0" target="_blank">
+                                                                                <a href="#0" >
 
                                                                                     <div class=" ">
 
@@ -848,7 +848,7 @@ $id = $xssClean->clean_input($_REQUEST['id']);
 
                                                                             <div>
 
-                                                                                <a href="#0" target="_blank">
+                                                                                <a href="#0" >
 
                                                                                     <div class=" ">
 
@@ -1078,7 +1078,7 @@ $id = $xssClean->clean_input($_REQUEST['id']);
 
         <img src="app/uploads/iconic_temple/${photos}" alt="Temple Image" class="map-img" style="width: 100px; height: auto; margin: 10px 0;">
 
-        <a href="iconic-details.php?id=${id}" class="fs-5 fw-semibold restaurant-text-truncate overflow-hidden mb-0" target="_blank" style="margin-top: 10px;">View Details</a>
+        <a href="iconic-details.php?id=${id}" class="fs-5 fw-semibold restaurant-text-truncate overflow-hidden mb-0"  style="margin-top: 10px;">View Details</a>
 
     </div>
 

@@ -52,8 +52,8 @@ if(isset($_REQUEST['upload'])){
 										<ul>
 										  <li>Fill all the fields provided</li>
 										  <li>Is mystery temple should be set as value 1 if the given temple details should be listed under mystery as well.</li>
-										  <li>Get the God ID from the <a href="god.php" target="_blank">God Master</a></li>
-										  <li>Get the Country Code from <a href="city.php" target="_blank">City Master</a></li>
+										  <li>Get the God ID from the <a href="god.php" >God Master</a></li>
+										  <li>Get the Country Code from <a href="city.php" >City Master</a></li>
 										  <li>Banner and Thumbnail image name should be added to the appropriate field and maintain unique name to avoid overriding</li>
 										</ul>
 										<div class="d-flex position-relative my-1" align="center">	
