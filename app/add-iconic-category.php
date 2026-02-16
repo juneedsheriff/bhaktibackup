@@ -299,8 +299,8 @@ if ($_REQUEST['id'] > 0) {
                                                                 <option selected disabled>Select Country</option>
 
                                                                 <?php
-
-                                                                $country_code = 'IN';
+                                                                // Use saved country when editing, else default to IN
+                                                                $country_code = (isset($Row) && isset($Row->country) && $Row->country !== '') ? $Row->country : 'IN';
                                                                 $Vselect = "SELECT * FROM country ORDER BY country_name";
 
                                                                 // Execute the SQL query and handle errors
@@ -356,13 +356,14 @@ if ($_REQUEST['id'] > 0) {
                                                                 <?php
 
 
-                                                                // Check if city and state codes are available
-                                                                $currentCity = isset($Row->city) ? $Row->city : ''; // Current city ID
-                                                                $stateCode = isset($Row->state_code) ? $Row->state_code : ''; // Current state code
+                                                                // Check if city and state are available (iconic table uses state, not state_code)
+                                                                $currentCity = (isset($Row) && isset($Row->city)) ? $Row->city : ''; // Current city ID
+                                                                $stateForCity = (isset($Row) && isset($Row->state)) ? $Row->state : ''; // State code for filtering cities
 
-                                                                // Only fetch cities if a state code is provided
-                                                                if (!empty($currentCity)) {
-                                                                    $cityQuery = "SELECT * FROM city  ORDER BY city_name";
+                                                                // When editing, load cities (filter by state if we have it so list is relevant)
+                                                                if ((!empty($currentCity) || !empty($stateForCity)) && isset($Row)) {
+                                                                    $cityWhere = !empty($stateForCity) ? " WHERE state_code = '" . $DatabaseCo->dbLink->real_escape_string($stateForCity) . "'" : '';
+                                                                    $cityQuery = "SELECT * FROM city" . $cityWhere . " ORDER BY city_name";
                                                                     $cityResult = mysqli_query($DatabaseCo->dbLink, $cityQuery);
 
                                                                     // Loop through the cities and set the selected option
@@ -402,9 +403,9 @@ if ($_REQUEST['id'] > 0) {
                                         </div>
 
                                             <?php
-                                            $selected_country = $Row->country ?? ''; // Saved country code
-                                            $selected_state = $Row->state ?? '';     // Saved state code
-                                            $selected_city = $Row->city ?? '';       // Saved city code
+                                            $selected_country = (isset($Row) && $Row) ? ($Row->country ?? '') : '';
+                                            $selected_state  = (isset($Row) && $Row) ? ($Row->state ?? '') : '';
+                                            $selected_city   = (isset($Row) && $Row) ? ($Row->city ?? '') : '';
                                             ?>
                                                 </div>
                                             </div>
@@ -503,9 +504,9 @@ include_once './includes/footer.php';
         let selectedState = "<?php echo $selected_state; ?>";
         let selectedCity = "<?php echo $selected_city; ?>";
 
-        // If editing, load states and cities based on preselected values
+        // If editing, load states and cities based on preselected values (pass city so it is retained)
         if (selectedCountry) {
-            loadStates(selectedCountry, selectedState);
+            loadStates(selectedCountry, selectedState, selectedCity);
         }
 
         // Event listener for country change
@@ -520,8 +521,8 @@ include_once './includes/footer.php';
             loadCities(stateCode);
         });
 
-        // Function to load states based on selected country
-        function loadStates(countryCode, preselectedState = null) {
+        // Function to load states based on selected country; optional preselected state/city for edit
+        function loadStates(countryCode, preselectedState = null, preselectedCity = null) {
             $.ajax({
                 url: 'get_states.php',
                 type: 'POST',
@@ -530,16 +531,23 @@ include_once './includes/footer.php';
                 },
                 success: function(response) {
                     $('#state').html(response);
-                    $('#city').html('<option selected disabled>Select City</option>'); // Reset city dropdown
                     if (preselectedState) {
-                        $('#state').val(preselectedState).change(); // Select the preloaded state and trigger change
+                        $('#state').val(preselectedState);
+                        // Load cities for this state and restore selected city (do not reset city first)
+                        loadCities(preselectedState, preselectedCity);
+                    } else {
+                        $('#city').html('<option selected disabled>Select City</option>');
                     }
                 }
             });
         }
 
-        // Function to load cities based on selected state
+        // Function to load cities based on selected state; optional preselected city for edit
         function loadCities(stateCode, preselectedCity = null) {
+            if (!stateCode) {
+                $('#city').html('<option value="">Select City</option>');
+                return;
+            }
             $.ajax({
                 url: 'get_cities.php',
                 type: 'POST',
@@ -549,15 +557,10 @@ include_once './includes/footer.php';
                 success: function(response) {
                     $('#city').html(response);
                     if (preselectedCity) {
-                        $('#city').val(preselectedCity); // Select the preloaded city
+                        $('#city').val(preselectedCity).trigger('change');
                     }
                 }
             });
-        }
-
-        // Load cities if there is a selected state and city
-        if (selectedState && selectedCity) {
-            loadCities(selectedState, selectedCity);
         }
     });
 </script>

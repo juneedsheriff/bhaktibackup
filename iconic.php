@@ -242,7 +242,7 @@ if (mysqli_num_rows($SQL_STATEMENT2) > 0) {
 
                 </div>
 
-                <div id="listings-container" class="listings grid-view">
+                <div id="listings-container" class="row">
 
                     <?php
 
@@ -308,15 +308,14 @@ if (mysqli_num_rows($SQL_STATEMENT2) > 0) {
 
                     ?>
 
-                            <div class="listing">
+                            <div class="col-md-4 col-sm-6">
 
-                                <a href="iconic-details.php?id=<?php echo $Row['index_id']; ?>" >
+                                <a href="iconic-details.php?id=<?php echo $Row['index_id']; ?>" class="d-block">
 
-                                    <a href="iconic-details.php?id=<?php echo $Row['index_id']; ?>" >
-
-                                        <img src="app/uploads/iconic_temple/<?php echo $photos; ?>" alt="">
-
-                                    </a>
+                                    <?php
+                                    $imgUrl = !empty($photos) ? 'app/uploads/iconic_temple/' . htmlspecialchars($photos) : 'assets/images/default-image.png';
+                                    ?>
+                                    <div class="listing-img-bg" style="height: 290px; background-image: url('<?php echo $imgUrl; ?>'); background-size: cover; background-position: center; background-repeat: no-repeat;"></div>
 
                                     <div class="listing-details">
 
@@ -341,6 +340,8 @@ if (mysqli_num_rows($SQL_STATEMENT2) > 0) {
                                         <div class="listing-rating text-dark"><a href="iconic-details.php?id=<?php echo $Row['index_id']; ?>" >Read more</a></div>
 
                                     </div>
+
+                                </a>
 
                             </div>
 

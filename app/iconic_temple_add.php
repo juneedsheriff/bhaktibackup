@@ -65,13 +65,13 @@ if (isset($_REQUEST['submit'])) {
     $upload_image_photos = '';
     $upload_image_banner = '';
 
-    // Check if the photos file is uploaded
-    if (is_uploaded_file($_FILES['photos']["tmp_name"])) {
+    // Check if the photos file is uploaded (retain existing if no new file)
+    if (!empty($_FILES['photos']['tmp_name']) && is_uploaded_file($_FILES['photos']['tmp_name'])) {
         $upload_image_photos = $uploadimage->upload($_FILES['photos'], "iconic_temple");
     }
 
-    // Check if the banner file is uploaded
-    if (is_uploaded_file($_FILES['banner']["tmp_name"])) {
+    // Check if the banner file is uploaded (retain existing if no new file)
+    if (!empty($_FILES['banner']['tmp_name']) && is_uploaded_file($_FILES['banner']['tmp_name'])) {
         $upload_image_banner = $uploadimage->upload($_FILES['banner'], "iconic_temple/banner");
     }
 
@@ -465,32 +465,45 @@ if ($imageIndex !== null && $nameIndex !== null) {
                                         </div>
                                         <div class="col-sm-4 mb-3">
                                             <label>Featured Image</label>
-
+                                            <?php if (!empty($_REQUEST['id']) && isset($Row) && !empty($Row->photos)): ?>
+                                            <div class="mb-2">
+                                                <span class="d-block small text-muted mb-1">Current image:</span>
+                                                <a href="./uploads/iconic_temple/<?php echo htmlspecialchars($Row->photos); ?>" class="d-inline-block" target="_blank">
+                                                    <img src="./uploads/iconic_temple/<?php echo htmlspecialchars($Row->photos); ?>" alt="Featured" class="img-thumbnail" style="max-width:120px;max-height:120px;object-fit:contain;">
+                                                </a>
+                                                <p class="small text-muted mb-0 mt-1">Choose a new file below to replace.</p>
+                                            </div>
+                                            <?php endif; ?>
                                             <div class="col-sm-6 mb-3">
                                                 <div class="field">
-                                                    <!-- <label class="pull-left">image </label> -->
                                                     <div class="custom-file">
                                                         <input class="fileUp fileup-sm uploadlink" type="file" name="photos" id="photos" accept=".jpg, .png, image/jpeg, image/png" multiple="" value="" <?php if ($titl == "Add New ") {
                                                                                                                                                                                                                 echo 'required=""';
                                                                                                                                                                                                             } ?>>
                                                         <div class="form-text"></div>
                                                         <label class="custom-file-label" for="photos" style="font-size: 13px;">Recommended to 250 x 250 px (png, jpg, jpeg).</label>
-
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="col-sm-4 mb-3">
-                                            <label>Banner Image </label>
-
+                                            <label>Banner Image</label>
+                                            <?php if (!empty($_REQUEST['id']) && isset($Row) && !empty($Row->banner)): ?>
+                                            <div class="mb-2">
+                                                <span class="d-block small text-muted mb-1">Current image:</span>
+                                                <a href="./uploads/iconic_temple/banner/<?php echo htmlspecialchars($Row->banner); ?>" class="d-inline-block" target="_blank">
+                                                    <img src="./uploads/iconic_temple/banner/<?php echo htmlspecialchars($Row->banner); ?>" alt="Banner" class="img-thumbnail" style="max-width:120px;max-height:120px;object-fit:contain;">
+                                                </a>
+                                                <p class="small text-muted mb-0 mt-1">Choose a new file below to replace.</p>
+                                            </div>
+                                            <?php endif; ?>
                                             <div class="col-sm-6 mb-3">
                                                 <div class="field">
-                                                    <!-- <label class="pull-left">image </label> -->
                                                     <div class="custom-file">
-                                                        <input class="fileUp fileup-sm uploadlink" type="file" name="banner" id="photos" accept=".jpg, .png, image/jpeg, image/png" multiple="" value="" <?php if ($titl == "Add New ") {
+                                                        <input class="fileUp fileup-sm uploadlink" type="file" name="banner" id="banner" accept=".jpg, .png, image/jpeg, image/png" multiple="" value="" <?php if ($titl == "Add New ") {
                                                                                                                                                                                                                 echo 'required=""';
                                                                                                                                                                                                             } ?>>
-                                                        <label class="custom-file-label" for="photos"></label>
+                                                        <label class="custom-file-label" for="banner"></label>
                                                     </div>
                                                 </div>
                                             </div>
@@ -577,10 +590,12 @@ if ($imageIndex !== null && $nameIndex !== null) {
                                                             <select class="form-select mb-3" name="state" id="state">
                                                                 <option selected disabled>Select State</option>
                                                                 <?php
+                                                                // Use saved country when editing so state list and selection are correct
+                                                                $country_code = (isset($Row) && isset($Row->country) && $Row->country !== '') ? $Row->country : '';
                                                                 // Load states based on the selected country
                                                                 $state = isset($Row->state) ? $Row->state : ''; // Current state code
                                                                 if ($country_code) {
-                                                                    $stateQuery = "SELECT * FROM state WHERE country_code = '$country_code' ORDER BY state_name";
+                                                                    $stateQuery = "SELECT * FROM state WHERE country_code = '" . $DatabaseCo->dbLink->real_escape_string($country_code) . "' ORDER BY state_name";
                                                                     $stateResult = mysqli_query($DatabaseCo->dbLink, $stateQuery);
                                                                     while ($stateRow = mysqli_fetch_object($stateResult)) {
                                                                         $selected = ($stateRow->state_code == $state) ? 'selected' : '';
@@ -601,13 +616,14 @@ if ($imageIndex !== null && $nameIndex !== null) {
                                                             <select class="form-select mb-3" name="city" id="city">
                                                                 <option selected disabled>Select City</option>
                                                                 <?php
-                                                                // Check if city and state codes are available
+                                                                // iconic_temples table uses "state" (state code), not state_code
                                                                 $currentCity = isset($Row->city) ? $Row->city : ''; // Current city ID
-                                                                $stateCode = isset($Row->state_code) ? $Row->state_code : ''; // Current state code
+                                                                $stateForCity = isset($Row->state) ? $Row->state : ''; // State code for filtering cities
 
-                                                                // Only fetch cities if a state code is provided
-                                                                if (!empty($currentCity)) {
-                                                                    $cityQuery = "SELECT * FROM city ORDER BY city_name";
+                                                                // When editing, load cities (filter by state when available)
+                                                                if (!empty($currentCity) || !empty($stateForCity)) {
+                                                                    $cityWhere = !empty($stateForCity) ? " WHERE state_code = '" . $DatabaseCo->dbLink->real_escape_string($stateForCity) . "'" : '';
+                                                                    $cityQuery = "SELECT * FROM city" . $cityWhere . " ORDER BY city_name";
                                                                     $cityResult = mysqli_query($DatabaseCo->dbLink, $cityQuery);
 
                                                                     // Loop through the cities and set the selected option

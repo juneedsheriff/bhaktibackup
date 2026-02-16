@@ -1178,20 +1178,33 @@ userMarker.addListener('click', function() {
 
 
 
-   document.getElementById("printBtn").addEventListener("click", function () {
-    var printContents = document.getElementById("printArea").innerHTML;
-    var printWindow = window.open('', '', 'width=900,height=650');
+   (function() {
+    function initPrint() {
+        var printBtn = document.getElementById("printBtn");
+        var printArea = document.getElementById("printArea");
+        if (!printBtn || !printArea) return;
 
-    printWindow.document.write('<html><head><title>Print Temple</title>');
-    printWindow.document.write('</head><body>');
-    printWindow.document.write(printContents);
-    printWindow.document.write('</body></html>');
-
-    printWindow.document.close();
-    printWindow.focus();
-    printWindow.print();
-    printWindow.close();
-});
+        printBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            var printContents = printArea.innerHTML;
+            var printWindow = window.open('', '', 'width=900,height=650');
+            if (!printWindow) {
+                alert('Please allow popups to print.');
+                return;
+            }
+            printWindow.document.write('<html><head><title>Print Temple</title><' + '/head><body>' + printContents + '<' + '/body><' + '/html>');
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+            printWindow.close();
+        });
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPrint);
+    } else {
+        initPrint();
+    }
+})();
 
 </script>
 

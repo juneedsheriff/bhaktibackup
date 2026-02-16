@@ -93,7 +93,8 @@ if (!empty($_SESSION['admin_id'])) {
 
 // echo "Email: $user_email<br>";
 
-
+// Current page for sidebar menu active state (mm-active)
+$current_page = isset($_SERVER['PHP_SELF']) ? basename($_SERVER['PHP_SELF']) : '';
 
 ?>
 
@@ -461,7 +462,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li class="mm-active">
+                        <li class="<?php echo ($current_page === 'dashboard.php') ? 'mm-active' : ''; ?>">
 
 
 
@@ -505,7 +506,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li>
+                        <li class="<?php echo in_array($current_page, ['add-temple.php','temple-listing.php','temple-upload.php']) ? 'mm-active' : ''; ?>">
 
 
 
@@ -529,15 +530,15 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li><a href="add-temple.php">Add New Temple</a></li>
+                                <li class="<?php echo ($current_page === 'add-temple.php') ? 'mm-active' : ''; ?>"><a href="add-temple.php">Add New Temple</a></li>
 
 
 
-                                <li><a href="temple-listing.php">Temples Listing</a></li>
+                                <li class="<?php echo ($current_page === 'temple-listing.php') ? 'mm-active' : ''; ?>"><a href="temple-listing.php">Temples Listing</a></li>
 
 
 
-                                <li><a href="temple-upload.php">Bulk Upload</a></li>
+                                <li class="<?php echo ($current_page === 'temple-upload.php') ? 'mm-active' : ''; ?>"><a href="temple-upload.php">Bulk Upload</a></li>
 
 
 
@@ -549,7 +550,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li>
+                        <li class="<?php echo in_array($current_page, ['add-abroad-temple.php','temple-abroad-listing.php','abroad-upload.php']) ? 'mm-active' : ''; ?>">
 
 
 
@@ -573,15 +574,15 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li><a href="add-abroad-temple.php">Add New Temple</a></li>
+                                <li class="<?php echo ($current_page === 'add-abroad-temple.php') ? 'mm-active' : ''; ?>"><a href="add-abroad-temple.php">Add New Temple</a></li>
 
 
 
-                                <li><a href="temple-abroad-listing.php"> Temples Listing</a></li>
+                                <li class="<?php echo ($current_page === 'temple-abroad-listing.php') ? 'mm-active' : ''; ?>"><a href="temple-abroad-listing.php"> Temples Listing</a></li>
 
 
 
-                                <li><a href="abroad-upload.php">Bulk Upload</a></li>
+                                <li class="<?php echo ($current_page === 'abroad-upload.php') ? 'mm-active' : ''; ?>"><a href="abroad-upload.php">Bulk Upload</a></li>
 
 
 
@@ -593,7 +594,11 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li>
+                        <?php
+                        $iconic_pages = ['add-iconic-category.php','temple-iconic-category-listing.php','iconic-category-upload.php','iconic_temple_add.php','iconic_temple_list.php','iconic-temple-upload.php','add-iconic_temple_add.php'];
+                        $is_iconic_active = in_array($current_page, $iconic_pages);
+                        ?>
+                        <li class="<?php echo $is_iconic_active ? 'mm-active' : ''; ?>">
 
 
 
@@ -617,7 +622,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li>
+                                <li class="<?php echo in_array($current_page, ['add-iconic-category.php','temple-iconic-category-listing.php','iconic-category-upload.php']) ? 'mm-active' : ''; ?>">
 
 
 
@@ -629,15 +634,15 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                        <li><a href="add-iconic-category.php">Add Iconic Homepage</a></li>
+                                        <li class="<?php echo ($current_page === 'add-iconic-category.php') ? 'mm-active' : ''; ?>"><a href="add-iconic-category.php">Add Iconic Homepage</a></li>
 
 
 
-                                        <li><a href="temple-iconic-category-listing.php">Iconic Homepage Listing</a></li>
+                                        <li class="<?php echo ($current_page === 'temple-iconic-category-listing.php') ? 'mm-active' : ''; ?>"><a href="temple-iconic-category-listing.php">Iconic Homepage Listing</a></li>
 
 
 
-                                        <li><a href="iconic-category-upload.php">Bulk Upload</a></li>
+                                        <li class="<?php echo ($current_page === 'iconic-category-upload.php') ? 'mm-active' : ''; ?>"><a href="iconic-category-upload.php">Bulk Upload</a></li>
 
 
 
@@ -661,15 +666,15 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li><a href="iconic_temple_add.php">Add Iconic Temple</a></li>
+                                <li class="<?php echo ($current_page === 'iconic_temple_add.php') ? 'mm-active' : ''; ?>"><a href="iconic_temple_add.php">Add Iconic Temple</a></li>
 
 
 
-                                <li><a href="iconic_temple_list.php"> Iconic Temples Listing</a></li>
+                                <li class="<?php echo ($current_page === 'iconic_temple_list.php') ? 'mm-active' : ''; ?>"><a href="iconic_temple_list.php"> Iconic Temples Listing</a></li>
 
 
 
-                                <li><a href="iconic-temple-upload.php">Temples Bulk Upload</a></li>
+                                <li class="<?php echo ($current_page === 'iconic-temple-upload.php') ? 'mm-active' : ''; ?>"><a href="iconic-temple-upload.php">Temples Bulk Upload</a></li>
 
 
 
@@ -681,7 +686,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li>
+                        <li class="<?php echo ($current_page === 'temple-mystery-listing.php') ? 'mm-active' : ''; ?>">
 
 
 
@@ -709,7 +714,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li><a href="temple-mystery-listing.php"> Mystery Temples Listing</a></li>
+                                <li class="<?php echo ($current_page === 'temple-mystery-listing.php') ? 'mm-active' : ''; ?>"><a href="temple-mystery-listing.php"> Mystery Temples Listing</a></li>
 
 
 
@@ -721,7 +726,11 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li>
+                        <?php
+                        $mantras_pages = ['mantras_category_add.php','mantras_category.php','add_mantras_subcategory.php','mantras_subcategory.php','mantras_title_add.php','mantras_title.php','mantras_add.php','mantras_list.php','mantras-upload.php'];
+                        $is_mantras_active = in_array($current_page, $mantras_pages);
+                        ?>
+                        <li class="<?php echo $is_mantras_active ? 'mm-active' : ''; ?>">
 
 
 
@@ -745,7 +754,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li>
+                                <li class="<?php echo in_array($current_page, ['mantras_category_add.php','mantras_category.php']) ? 'mm-active' : ''; ?>">
 
 
 
@@ -757,11 +766,11 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                        <li><a href="mantras_category_add.php"> Mantras Category Add </a></li>
+                                        <li class="<?php echo ($current_page === 'mantras_category_add.php') ? 'mm-active' : ''; ?>"><a href="mantras_category_add.php"> Mantras Category Add </a></li>
 
 
 
-                                        <li><a href="mantras_category.php"> Mantras Category List</a></li>
+                                        <li class="<?php echo ($current_page === 'mantras_category.php') ? 'mm-active' : ''; ?>"><a href="mantras_category.php"> Mantras Category List</a></li>
 
 
 
@@ -781,7 +790,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li>
+                                <li class="<?php echo in_array($current_page, ['add_mantras_subcategory.php','mantras_subcategory.php']) ? 'mm-active' : ''; ?>">
 
 
 
@@ -793,11 +802,11 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                        <li><a href="add_mantras_subcategory.php"> Mantras Sub Category Add </a></li>
+                                        <li class="<?php echo ($current_page === 'add_mantras_subcategory.php') ? 'mm-active' : ''; ?>"><a href="add_mantras_subcategory.php"> Mantras Sub Category Add </a></li>
 
 
 
-                                        <li><a href="mantras_subcategory.php"> Mantras Sub Category List </a></li>
+                                        <li class="<?php echo ($current_page === 'mantras_subcategory.php') ? 'mm-active' : ''; ?>"><a href="mantras_subcategory.php"> Mantras Sub Category List </a></li>
 
 
 
@@ -905,7 +914,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li>
+                                <li class="<?php echo in_array($current_page, ['mantras_title_add.php','mantras_title.php']) ? 'mm-active' : ''; ?>">
 
 
 
@@ -917,11 +926,11 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                        <li><a href="mantras_title_add.php"> Mantras Group Add</a></li>
+                                        <li class="<?php echo ($current_page === 'mantras_title_add.php') ? 'mm-active' : ''; ?>"><a href="mantras_title_add.php"> Mantras Group Add</a></li>
 
 
 
-                                        <li><a href="mantras_title.php"> Mantras Group List</a></li>
+                                        <li class="<?php echo ($current_page === 'mantras_title.php') ? 'mm-active' : ''; ?>"><a href="mantras_title.php"> Mantras Group List</a></li>
 
 
 
@@ -949,7 +958,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li>
+                                <li class="<?php echo in_array($current_page, ['mantras_add.php','mantras_list.php','mantras-upload.php']) ? 'mm-active' : ''; ?>">
 
 
 
@@ -961,15 +970,15 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                        <li><a href="mantras_add.php"> Mantras Add</a></li>
+                                        <li class="<?php echo ($current_page === 'mantras_add.php') ? 'mm-active' : ''; ?>"><a href="mantras_add.php"> Mantras Add</a></li>
 
 
 
-                                        <li><a href="mantras_list.php"> Mantras List</a></li>
+                                        <li class="<?php echo ($current_page === 'mantras_list.php') ? 'mm-active' : ''; ?>"><a href="mantras_list.php"> Mantras List</a></li>
 
 
 
-                                        <li><a href="mantras-upload.php"> Bulk Upload</a></li>
+                                        <li class="<?php echo ($current_page === 'mantras-upload.php') ? 'mm-active' : ''; ?>"><a href="mantras-upload.php"> Bulk Upload</a></li>
 
 
 
@@ -1001,7 +1010,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li>
+                        <li class="<?php echo in_array($current_page, ['private-ads.php','add-new-private-ad.php']) ? 'mm-active' : ''; ?>">
 
 
 
@@ -1029,9 +1038,9 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li><a href="private-ads.php"> Private Ads List</a></li>
+                                <li class="<?php echo ($current_page === 'private-ads.php') ? 'mm-active' : ''; ?>"><a href="private-ads.php"> Private Ads List</a></li>
 
-                                <li><a href="add-new-private-ad.php"> Add New Private Ads</a></li>
+                                <li class="<?php echo ($current_page === 'add-new-private-ad.php') ? 'mm-active' : ''; ?>"><a href="add-new-private-ad.php"> Add New Private Ads</a></li>
 
 
 
@@ -1043,7 +1052,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li>
+                        <li class="<?php echo ($current_page === 'temple-submission-request.php') ? 'mm-active' : ''; ?>">
 
 
 
@@ -1073,7 +1082,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li>
+                        <li class="<?php echo ($current_page === 'priests-list.php') ? 'mm-active' : ''; ?>">
 
 
 
@@ -1149,7 +1158,10 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li>
+                                <?php
+                                $is_other_active = ($current_page === 'others_page_add.php' || $current_page === 'other_page.php') && isset($_GET['page_id']) && (string)$_GET['page_id'] === (string)$Row->index_id;
+                                ?>
+                                <li class="<?php echo $is_other_active ? 'mm-active' : ''; ?>">
 
 
 
@@ -1181,11 +1193,11 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                        <li><a href="others_page_add.php?page_id=<?php echo htmlspecialchars($Row->index_id); ?>"><?php echo htmlspecialchars($Row->name); ?> Add</a></li>
+                                        <li class="<?php echo ($current_page === 'others_page_add.php' && isset($_GET['page_id']) && (string)$_GET['page_id'] === (string)$Row->index_id) ? 'mm-active' : ''; ?>"><a href="others_page_add.php?page_id=<?php echo htmlspecialchars($Row->index_id); ?>"><?php echo htmlspecialchars($Row->name); ?> Add</a></li>
 
 
 
-                                        <li><a href="other_page.php?page_id=<?php echo htmlspecialchars($Row->index_id); ?>"><?php echo htmlspecialchars($Row->name); ?> List</a></li>
+                                        <li class="<?php echo ($current_page === 'other_page.php' && isset($_GET['page_id']) && (string)$_GET['page_id'] === (string)$Row->index_id) ? 'mm-active' : ''; ?>"><a href="other_page.php?page_id=<?php echo htmlspecialchars($Row->index_id); ?>"><?php echo htmlspecialchars($Row->name); ?> List</a></li>
 
 
 
@@ -1245,7 +1257,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                            <li>
+                            <li class="<?php echo in_array($current_page, ['category_add.php','category.php']) ? 'mm-active' : ''; ?>">
 
 
 
@@ -1273,11 +1285,11 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                    <li><a href="category_add.php">Add New</a></li>
+                                    <li class="<?php echo ($current_page === 'category_add.php') ? 'mm-active' : ''; ?>"><a href="category_add.php">Add New</a></li>
 
 
 
-                                    <li><a href="category.php">Page List</a></li>
+                                    <li class="<?php echo ($current_page === 'category.php') ? 'mm-active' : ''; ?>"><a href="category.php">Page List</a></li>
 
 
 
@@ -1309,7 +1321,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                            <li>
+                            <li class="<?php echo ($current_page === 'stafflist.php') ? 'mm-active' : ''; ?>">
 
 
 
@@ -1341,7 +1353,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                    <li><a href="stafflist.php"> Staffs List</a></li>
+                                    <li class="<?php echo ($current_page === 'stafflist.php') ? 'mm-active' : ''; ?>"><a href="stafflist.php"> Staffs List</a></li>
 
 
 
@@ -1433,7 +1445,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li>
+                        <li class="<?php echo in_array($current_page, ['gallery_add.php','gallery_list.php']) ? 'mm-active' : ''; ?>">
 
 
 
@@ -1465,11 +1477,11 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li><a href="gallery_add.php">Add Gallery</a></li>
+                                <li class="<?php echo ($current_page === 'gallery_add.php') ? 'mm-active' : ''; ?>"><a href="gallery_add.php">Add Gallery</a></li>
 
 
 
-                                <li><a href="gallery_list.php">Galleries Listing</a></li>
+                                <li class="<?php echo ($current_page === 'gallery_list.php') ? 'mm-active' : ''; ?>"><a href="gallery_list.php">Galleries Listing</a></li>
 
 
 
@@ -1481,7 +1493,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li>
+                        <li class="<?php echo in_array($current_page, ['country_add.php','country.php']) ? 'mm-active' : ''; ?>">
 
 
 
@@ -1513,11 +1525,11 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li><a href="country_add.php">Add New Country </a></li>
+                                <li class="<?php echo ($current_page === 'country_add.php') ? 'mm-active' : ''; ?>"><a href="country_add.php">Add New Country </a></li>
 
 
 
-                                <li><a href="country.php">Countries Listing</a></li>
+                                <li class="<?php echo ($current_page === 'country.php') ? 'mm-active' : ''; ?>"><a href="country.php">Countries Listing</a></li>
 
 
 
@@ -1537,7 +1549,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li>
+                        <li class="<?php echo in_array($current_page, ['state_add.php','state.php']) ? 'mm-active' : ''; ?>">
 
 
 
@@ -1569,11 +1581,11 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li><a href="state_add.php">Add New State</a></li>
+                                <li class="<?php echo ($current_page === 'state_add.php') ? 'mm-active' : ''; ?>"><a href="state_add.php">Add New State</a></li>
 
 
 
-                                <li><a href="state.php">States Listing</a></li>
+                                <li class="<?php echo ($current_page === 'state.php') ? 'mm-active' : ''; ?>"><a href="state.php">States Listing</a></li>
 
 
 
@@ -1593,7 +1605,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li>
+                        <li class="<?php echo in_array($current_page, ['city_add.php','city.php']) ? 'mm-active' : ''; ?>">
 
 
 
@@ -1625,11 +1637,11 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li><a href="city_add.php">Add New City</a></li>
+                                <li class="<?php echo ($current_page === 'city_add.php') ? 'mm-active' : ''; ?>"><a href="city_add.php">Add New City</a></li>
 
 
 
-                                <li><a href="city.php">Cities Listing</a></li>
+                                <li class="<?php echo ($current_page === 'city.php') ? 'mm-active' : ''; ?>"><a href="city.php">Cities Listing</a></li>
 
 
 
@@ -1649,7 +1661,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li>
+                        <li class="<?php echo in_array($current_page, ['god_add.php','god.php']) ? 'mm-active' : ''; ?>">
 
 
 
@@ -1681,11 +1693,11 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li><a href="god_add.php">Add New God</a></li>
+                                <li class="<?php echo ($current_page === 'god_add.php') ? 'mm-active' : ''; ?>"><a href="god_add.php">Add New God</a></li>
 
 
 
-                                <li><a href="god.php">Gods Listing</a></li>
+                                <li class="<?php echo ($current_page === 'god.php') ? 'mm-active' : ''; ?>"><a href="god.php">Gods Listing</a></li>
 
 
 
@@ -1737,7 +1749,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                        <li>
+                        <li class="<?php echo ($current_page === 'subscribe_list.php') ? 'mm-active' : ''; ?>">
 
 
 
@@ -1765,7 +1777,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                <li><a href="subscribe_list.php">Subscribers List</a></li>
+                                <li class="<?php echo ($current_page === 'subscribe_list.php') ? 'mm-active' : ''; ?>"><a href="subscribe_list.php">Subscribers List</a></li>
 
 
 
@@ -1785,7 +1797,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                            <li>
+                            <li class="<?php echo ($current_page === 'setting-app.php') ? 'mm-active' : ''; ?>">
 
 
 
@@ -1821,9 +1833,7 @@ if (!empty($_SESSION['admin_id'])) {
 
 
 
-                                    <li>
-
-
+                                    <li class="<?php echo ($current_page === 'setting-app.php') ? 'mm-active' : ''; ?>">
 
 
 
